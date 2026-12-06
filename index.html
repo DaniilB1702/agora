@@ -2,7 +2,13 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#202d27">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="description" content="Агора · учебные маршруты, дискуссии, карта идей и первоисточники.">
 <title>Агора · практика философии</title>
 <style>
@@ -104,6 +110,7 @@ progress::-moz-progress-bar{background:#59653a;border-radius:20px}
 .lesson-practice details:first-of-type{margin-top:12px;padding-bottom:1px}
 .lesson-chapter p,.lesson-text{line-height:1.67}
 
+.top{padding-top:env(safe-area-inset-top)}.footer{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -950,6 +957,13 @@ window.addEventListener("hashchange", () => {
   heading.focus({preventScroll:true});
 });
 render();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("./sw.js").catch(error => {
+    console.warn("Не удалось подготовить офлайн-режим.", error);
+  });
+}
 </script>
 </body>
 </html>
